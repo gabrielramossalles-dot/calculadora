@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Científica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculadora-container">
+        <div class="cabecalho">
+            <h1>Calculadora Científica</h1>
+            <div class="modos">
+                <button onclick="alternarModo('normal')" class="modo-btn ativo" id="btnNormal">Normal</button>
+                <button onclick="alternarModo('cientifica')" class="modo-btn" id="btnCientifica">Científica</button>
+            </div>
+        </div>
+
+        <div class="calculadora">
+            <input type="text" id="display" readonly placeholder="0">
+            
+            <!-- Botões da Calculadora Científica (inicialmente escondidos) -->
+            <div class="cientifica-botoes" id="cientificaBotoes">
+                <button onclick="inserirFuncao('sin(')">sin</button>
+                <button onclick="inserirFuncao('cos(')">cos</button>
+                <button onclick="inserirFuncao('tan(')">tan</button>
+                <button onclick="inserirFuncao('log(')">log</button>
+                <button onclick="inserirFuncao('ln(')">ln</button>
+                <button onclick="inserirFuncao('sqrt(')">√</button>
+                <button onclick="inserirFuncao('^')">xʸ</button>
+                <button onclick="inserirFuncao('π')">π</button>
+                <button onclick="inserirFuncao('e')">e</button>
+                <button onclick="inserirFuncao('!')">n!</button>
+                <button onclick="inserirFuncao('(')">(</button>
+                <button onclick="inserirFuncao(')')">)</button>
+            </div>
+
+            <!-- Botões Principais (sempre visíveis) -->
+            <div class="botoes-principais">
+                <button onclick="limpar()">C</button>
+                <button onclick="apagar()">⌫</button>
+                <button onclick="inserirOperador('%')">%</button>
+                <button onclick="inserirOperador('/')">÷</button>
+                
+                <button onclick="inserirNumero('7')">7</button>
+                <button onclick="inserirNumero('8')">8</button>
+                <button onclick="inserirNumero('9')">9</button>
+                <button onclick="inserirOperador('*')">×</button>
+                
+                <button onclick="inserirNumero('4')">4</button>
+                <button onclick="inserirNumero('5')">5</button>
+                <button onclick="inserirNumero('6')">6</button>
+                <button onclick="inserirOperador('-')">−</button>
+                
+                <button onclick="inserirNumero('1')">1</button>
+                <button onclick="inserirNumero('2')">2</button>
+                <button onclick="inserirNumero('3')">3</button>
+                <button onclick="inserirOperador('+')">+</button>
+                
+                <button onclick="inserirNumero('0')" class="zero">0</button>
+                <button onclick="inserirPonto()">.</button>
+                <button onclick="alternarSinal()">±</button>
+                <button onclick="calcular()" class="igual">=</button>
+            </div>
+        </div>
+        
+        <div class="memoria" id="memoriaDisplay"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
